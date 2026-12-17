@@ -1,0 +1,27 @@
+{
+  "name": "tasklog-web",
+  "main": "node_modules/tasklog-cli/dist/server/ssr/index.js",
+  "compatibility_date": "2026-03-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "node_modules/tasklog-cli/dist/server/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/**"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tasklog-web-db",
+      "database_id": "8cee7cb1-8075-48bd-9ff3-5d7e8b9ceb55",
+      "migrations_dir": "node_modules/tasklog-cli/dist/server/migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "STORAGE", "bucket_name": "tasklog-web-storage","preview_bucket_name": "tasklog-web-storage" }],
+  "ai": { "binding": "AI" },
+  "vars": { "WORKERS_AI_MODEL": "@cf/google/gemma-4-26b-a4b-it" },
+  "version_metadata": { "binding": "TASKLOG_VERSION_METADATA" },
+  "secrets": { "required": ["SETUP_TOKEN"] }
+}
